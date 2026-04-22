@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COMPAL UCGI POS</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --bg-elev: rgba(255,255,255,0.76);
+      --bg-panel: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-2: #60a5fa;
+      --accent: #14b8a6;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --success: #16a34a;
+      --border: rgba(148,163,184,0.18);
+      --shadow: 0 18px 55px rgba(15, 23, 42, 0.10);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --gradient: linear-gradient(135deg, #2563eb 0%, #14b8a6 100%);
+      --hero: radial-gradient(circle at top left, rgba(37,99,235,0.18), transparent 30%), radial-gradient(circle at top right, rgba(20,184,166,0.18), transparent 35%), linear-gradient(180deg, #f8fbff 0%, #eff5ff 100%);
+    }
+
+    body.theme-dark {
+      --bg: #07111f;
+      --bg-elev: rgba(9,18,33,0.74);
+      --bg-panel: #0f1b31;
+      --text: #e5eefc;
+      --muted: #9fb3cf;
+      --primary: #60a5fa;
+      --primary-2: #38bdf8;
+      --accent: #2dd4bf;
+      --border: rgba(148,163,184,0.16);
+      --shadow: 0 18px 55px rgba(0, 0, 0, 0.35);
+      --gradient: linear-gradient(135deg, #2563eb 0%, #0ea5e9 45%, #14b8a6 100%);
+      --hero: radial-gradient(circle at top left, rgba(37,99,235,0.25), transparent 30%), radial-gradient(circle at top right, rgba(20,184,166,0.18), transparent 35%), linear-gradient(180deg, #08101d 0%, #0d1729 100%);
+    }
+
+    body.theme-sunset {
+      --bg: #fff6ef;
+      --bg-elev: rgba(255,255,255,0.76);
+      --bg-panel: #fffdfb;
+      --text: #311b17;
+      --muted: #8b6b63;
+      --primary: #f97316;
+      --primary-2: #fb7185;
+      --accent: #f59e0b;
+      --border: rgba(251,146,60,0.18);
+      --shadow: 0 18px 55px rgba(124, 45, 18, 0.12);
+      --gradient: linear-gradient(135deg, #f97316 0%, #fb7185 100%);
+      --hero: radial-gradient(circle at top left, rgba(249,115,22,0.20), transparent 30%), radial-gradient(circle at top right, rgba(251,113,133,0.15), transparent 35%), linear-gradient(180deg, #fffaf5 0%, #fff2e8 100%);
+    }
+
+    body.theme-forest {
+      --bg: #f3faf4;
+      --bg-elev: rgba(255,255,255,0.78);
+      --bg-panel: #ffffff;
+      --text: #11251a;
+      --muted: #597364;
+      --primary: #15803d;
+      --primary-2: #10b981;
+      --accent: #84cc16;
+      --border: rgba(34,197,94,0.16);
+      --shadow: 0 18px 55px rgba(20, 83, 45, 0.12);
+      --gradient: linear-gradient(135deg, #15803d 0%, #10b981 100%);
+      --hero: radial-gradient(circle at top left, rgba(21,128,61,0.18), transparent 30%), radial-gradient(circle at top right, rgba(16,185,129,0.18), transparent 35%), linear-gradient(180deg, #f8fff9 0%, #eefbf1 100%);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+    body { min-height: 100vh; background-image: var(--hero); }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 1.5fr 420px;
+      min-height: 100vh;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .glass {
+      background: var(--bg-elev);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .left-panel {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto auto auto 1fr;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 26px 12px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 0.02em;
+    }
+
+    .brand p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.35);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 14px;
+    }
+
+    .logo-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gradient);
+      box-shadow: 0 0 0 6px rgba(255,255,255,0.2);
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .control, .search input {
+      background: var(--bg-panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      outline: none;
+      font-size: 14px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
+    }
+
+    .search {
+      padding: 0 26px 14px;
+    }
+
+    .search input {
+      width: 100%;
+      font-size: 15px;
+      padding: 16px 18px;
+    }
+
+    .categories {
+      display: flex;
+      gap: 12px;
+      padding: 0 26px 18px;
+      overflow-x: auto;
+    }
+
+    .categories::-webkit-scrollbar { height: 8px; }
+    .categories::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.25); border-radius: 999px; }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 12px 16px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.22s ease;
+      font-weight: 600;
+    }
+
+    .chip.active, .chip:hover {
+      background: var(--gradient);
+      color: white;
+      border-color: transparent;
+      transform: translateY(-1px);
+    }
+
+    .menu-grid {
+      padding: 0 26px 26px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      align-content: start;
+      overflow: auto;
+    }
+
+    .item-card {
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      min-height: 320px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .item-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
+    }
+
+    .item-image {
+      position: relative;
+      height: 170px;
+      overflow: hidden;
+      background: #dbeafe;
+    }
+
+    .item-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255,255,255,0.88);
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 10px;
+      border-radius: 999px;
+    }
+
+    .item-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .item-header {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .item-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .item-desc {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 0;
+      min-height: 40px;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .item-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      gap: 12px;
+    }
+
+    .qty-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(148,163,184,0.10);
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    button {
+      font: inherit;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn {
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      color: white;
+      background: var(--gradient);
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: rgba(148,163,184,0.14);
+      color: var(--text);
+    }
+
+    .btn-danger { background: rgba(239,68,68,0.12); color: var(--danger); }
+
+    .cart-panel {
+      border-radius: var(--radius-xl);
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      overflow: hidden;
+      position: sticky;
+      top: 20px;
+      height: calc(100vh - 40px);
+    }
+
+    .cart-header {
+      padding: 24px 24px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-title {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .order-meta {
+      padding: 0 24px 14px;
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cart-items {
+      overflow: auto;
+      padding: 0 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 20px;
+      border: 1px dashed var(--border);
+      border-radius: 18px;
+      color: var(--muted);
+      margin-top: 8px;
+      background: rgba(255,255,255,0.25);
+    }
+
+    .cart-item {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 72px 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .cart-item img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .cart-item h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+
+    .cart-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .cart-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(148,163,184,0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .stepper button {
+      width: 34px;
+      height: 34px;
+      background: transparent;
+      color: var(--text);
+      font-size: 18px;
+    }
+
+    .stepper span {
+      min-width: 34px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .cart-price {
+      text-align: right;
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    .cart-footer {
+      padding: 18px 24px 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(15,23,42,0.02) 100%);
+      border-top: 1px solid var(--border);
+    }
+
+    .totals {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .total-row strong {
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .pay-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .promo-box {
+      display: flex;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .promo-box input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: var(--bg-panel);
+      color: var(--text);
+      outline: none;
+    }
+
+    .status-bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 0 24px 16px;
+    }
+
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(37,99,235,0.10);
+      color: var(--primary);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 40;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal {
+      width: min(780px, 100%);
+      background: var(--bg-panel);
+      color: var(--text);
+      border-radius: 26px;
+      box-shadow: 0 28px 70px rgba(2, 6, 23, 0.36);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 22px 24px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-header h3 { margin: 0; font-size: 24px; }
+
+    .modal-body {
+      padding: 0 24px 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+    }
+
+    .panel-box {
+      background: rgba(148,163,184,0.08);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .pay-methods {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .pay-card {
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      padding: 14px;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .pay-card.active {
+      border-color: transparent;
+      background: var(--gradient);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(37,99,235,0.22);
+    }
+
+    .field-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 14px;
+    }
+
+    .field-grid input, .field-grid select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      outline: none;
+      font: inherit;
+    }
+
+    textarea { min-height: 90px; resize: vertical; margin-top: 12px; }
+
+    .receipt {
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(245,247,250,0.98));
+      color: #111827;
+      border-radius: 20px;
+      padding: 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .receipt h4 {
+      margin: 0 0 12px;
+      text-align: center;
+      font-size: 20px;
+    }
+
+    .receipt-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      padding: 6px 0;
+      border-bottom: 1px dashed #d1d5db;
+    }
+
+    .receipt-line:last-child { border-bottom: none; }
+
+    .checkout-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .step-box {
+      background: rgba(148,163,184,0.10);
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      border: 1px solid transparent;
+    }
+
+    .step-box.active {
+      color: var(--text);
+      border-color: var(--border);
+      background: rgba(37,99,235,0.10);
+    }
+
+    .success-screen {
+      display: none;
+      text-align: center;
+      padding: 12px 0 0;
+    }
+
+    .success-screen.show { display: block; }
+
+    .success-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 40px;
+      margin: 0 auto 16px;
+      box-shadow: 0 18px 36px rgba(22,163,74,0.28);
+    }
+
+    .tiny { font-size: 12px; color: var(--muted); }
+    .spacer-8 { height: 8px; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 1180px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .cart-panel { position: static; height: auto; }
+    }
+
+    @media (max-width: 780px) {
+      .modal-body { grid-template-columns: 1fr; }
+      .pay-methods { grid-template-columns: 1fr 1fr; }
+      .field-grid { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+      .topbar { padding-inline: 18px; }
+      .search, .categories, .menu-grid, .status-bar { padding-inline: 18px; }
+      .cart-header, .order-meta, .cart-items, .cart-footer { padding-inline: 18px; }
+    }
+  </style>
+</head>
+<body class="theme-dark">
+  <div class="app-shell">
+    <section class="left-panel glass">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-badge">
+            <span class="logo-dot"></span>
+            <strong>COMPAL</strong>
+            <span style="color:var(--muted)">UCGI POS</span>
+          </div>
+          <h1 id="welcomeTitle">Welcome back, cashier</h1>
+          <p id="welcomeSub">Beautifully fast ordering for dine-in, takeaway, and everything in between.</p>
+        </div>
+        <div class="toolbar">
+          <select class="control" id="languageSelect"></select>
+          <select class="control" id="currencySelect">
+            <option value="TWD">TWD</option>
+            <option value="USD">USD</option>
+            <option value="JPY">JPY</option>
+            <option value="EUR">EUR</option>
+          </select>
+          <select class="control" id="themeSelect">
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+            <option value="sunset">Sunset</option>
+            <option value="forest">Forest</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="search">
+        <input id="searchInput" type="text" placeholder="Search menu items, combos, desserts..." />
+      </div>
+
+      <div class="categories" id="categoryList"></div>
+
+      <div class="status-bar">
+        <div class="pill" id="serviceModePill">Dine-in</div>
+        <button class="btn btn-secondary" id="toggleServiceBtn">Switch service mode</button>
+        <button class="btn btn-secondary" id="newOrderBtn">New order</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <aside class="cart-panel glass">
+      <div class="cart-header">
+        <div>
+          <h2 class="cart-title" id="cartTitle">Current Order</h2>
+          <div class="tiny" id="cartSubtitle">Order #UCGI-1024</div>
+        </div>
+        <button class="btn btn-danger" id="clearCartBtn">Clear</button>
+      </div>
+      <div class="order-meta">
+        <span id="operatorMeta">Operator: COMPAL Demo</span>
+        <span id="timeMeta">--:--</span>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div class="promo-box">
+          <input id="promoInput" type="text" placeholder="Promo code" />
+          <button class="btn btn-secondary" id="applyPromoBtn">Apply</button>
+        </div>
+        <div class="totals">
+          <div class="total-row"><span id="subtotalLabel">Subtotal</span><strong id="subtotalValue">$0</strong></div>
+          <div class="total-row"><span id="discountLabel">Discount</span><strong id="discountValue">-$0</strong></div>
+          <div class="total-row"><span id="taxLabel">Tax</span><strong id="taxValue">$0</strong></div>
+          <div class="total-row"><span id="serviceLabel">Service</span><strong id="serviceValue">$0</strong></div>
+          <div class="total-row" style="font-size:18px;"><span id="totalLabel">Total</span><strong id="totalValue" style="font-size:22px;">$0</strong></div>
+        </div>
+        <div class="pay-actions">
+          <button class="btn btn-secondary" id="holdOrderBtn">Hold</button>
+          <button class="btn btn-primary" id="checkoutBtn">Checkout</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="checkoutTitle">Checkout</h3>
+        <button class="btn btn-secondary" id="closeModalBtn">Close</button>
+      </div>
+      <div class="modal-body" id="modalMainBody">
+        <div>
+          <div class="checkout-steps">
+            <div class="step-box active" id="step1">1. Review order</div>
+            <div class="step-box" id="step2">2. Payment</div>
+            <div class="step-box" id="step3">3. Completion</div>
+          </div>
+          <div class="panel-box" id="reviewPanel">
+            <strong id="reviewOrderLabel">Order review</strong>
+            <div class="spacer-8"></div>
+            <div id="reviewItems"></div>
+            <div class="field-grid">
+              <select id="serviceModeSelect">
+                <option value="dinein">Dine-in</option>
+                <option value="takeaway">Takeaway</option>
+                <option value="delivery">Delivery</option>
+              </select>
+              <input id="tableOrRefInput" type="text" placeholder="Table / pickup reference" />
+              <input id="customerNameInput" type="text" placeholder="Customer name" />
+              <input id="customerPhoneInput" type="text" placeholder="Phone number" />
+            </div>
+            <textarea id="orderNoteInput" placeholder="Order notes"></textarea>
+            <div style="display:flex; gap:10px; margin-top:14px; justify-content:flex-end;">
+              <button class="btn btn-secondary" id="toPaymentBtn">Continue to payment</button>
+            </div>
+          </div>
+
+          <div class="panel-box hidden" id="paymentPanel">
+            <strong id="paymentMethodLabel">Select payment method</strong>
+            <div class="pay-methods" id="paymentMethods"></div>
+            <div class="field-grid">
+              <input id="cardNumberInput" type="text" placeholder="Card / transaction number" />
+              <input id="amountTenderedInput" type="number" min="0" step="0.01" placeholder="Amount tendered" />
+            </div>
+            <div class="tiny" id="paymentHint" style="margin-top:10px;">This UCGI POS simulates approval and receipt printing.</div>
+            <div style="display:flex; gap:10px; margin-top:14px; justify-content:space-between;">
+              <button class="btn btn-secondary" id="backToReviewBtn">Back</button>
+              <button class="btn btn-primary" id="completePaymentBtn">Complete payment</button>
+            </div>
+          </div>
+
+          <div class="success-screen" id="successPanel">
+            <div class="success-icon">✓</div>
+            <h3 id="successTitle">Payment successful</h3>
+            <p id="successSubtitle">Order sent to kitchen. Receipt generated. Your fake customer is delighted.</p>
+            <div style="display:flex; gap:10px; justify-content:center; margin-top:16px; flex-wrap:wrap;">
+              <button class="btn btn-secondary" id="printReceiptBtn">Print receipt</button>
+              <button class="btn btn-primary" id="finishOrderBtn">Finish order</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="receipt" id="receiptPreview"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const appState = {
+      cart: [],
+      category: 'all',
+      serviceMode: 'dinein',
+      promo: null,
+      paymentMethod: 'card',
+      settings: {
+        lang: localStorage.getItem('ucgi_lang') || 'zh-Hant',
+        currency: localStorage.getItem('ucgi_currency') || 'TWD',
+        theme: localStorage.getItem('ucgi_theme') || 'dark'
+      },
+      orderSeed: Number(localStorage.getItem('ucgi_order_seed') || 1024),
+      checkoutStep: 1,
+      lastOrderSummary: null
+    };
+
+    const exchangeRates = {
+      TWD: 1,
+      USD: 0.031,
+      JPY: 4.74,
+      EUR: 0.029
+    };
+
+    const i18n = {
+      'zh-Hant': {
+        langName: '繁體中文',
+        welcomeTitle: '歡迎回來，收銀夥伴',
+        welcomeSub: '好看、順手、真的 POS。今天客人很開心。',
+        searchPlaceholder: '搜尋餐點、套餐、甜點⋯',
+        serviceModes: { dinein: '內用', takeaway: '外帶', delivery: '外送' },
+        switchService: '切換服務模式',
+        newOrder: '新增訂單',
+        currentOrder: '目前訂單',
+        clear: '清空',
+        operator: '操作員',
+        subtotal: '小計',
+        discount: '折扣',
+        tax: '稅金',
+        service: '服務費',
+        total: '總計',
+        hold: '保留訂單',
+        checkout: '結帳',
+        promoPlaceholder: '輸入折扣碼',
+        apply: '套用',
+        emptyCart: '尚未加入餐點。先點幾道，不然右邊這區會有點寂寞。',
+        add: '加入',
+        inCart: '已在購物車',
+        orderReview: '訂單確認',
+        checkoutTitle: '結帳流程',
+        close: '關閉',
+        continuePayment: '前往付款',
+        paymentMethod: '選擇付款方式',
+        paymentHint: '這是 demo 付款流程，交易成功、出單、列印收據。',
+        back: '返回',
+        completePayment: '完成付款',
+        successTitle: '付款成功',
+        successSubtitle: '訂單已送出到廚房，收據也生成了。客人很滿意，真的。',
+        printReceipt: '列印收據',
+        finishOrder: '完成此單',
+        reviewStep: '1. 確認訂單',
+        paymentStep: '2. 付款',
+        completionStep: '3. 完成',
+        customerName: '顧客姓名',
+        customerPhone: '電話號碼',
+        tableRef: '桌號 / 取餐編號',
+        orderNotes: '訂單備註',
+        cardTxn: '卡號 / 交易序號',
+        amountTendered: '收款金額',
+        promoApplied: '折扣碼已套用',
+        invalidPromo: '找不到折扣碼，但你演得很像真的有活動。',
+        holdSaved: '訂單已暫存',
+        printDone: '已模擬列印收據',
+        paymentMethods: {
+          card: '信用卡',
+          cash: '現金',
+          mobile: '行動支付',
+          qr: 'QR 掃碼'
+        },
+        categories: {
+          all: '全部',
+          signature: '招牌主餐',
+          sides: '點心小食',
+          drinks: '飲品',
+          desserts: '甜點',
+          combo: '超值套餐'
+        },
+        tags: {
+          bestseller: '熱銷',
+          new: '新品',
+          chef: '主廚推薦',
+          combo: '套餐'
+        },
+        receipt: {
+          title: 'COMPAL UCGI 收據',
+          orderNo: '訂單號',
+          mode: '服務方式',
+          customer: '顧客',
+          phone: '電話',
+          note: '備註',
+          total: '總額',
+          payment: '付款',
+          thankyou: '謝謝光臨，歡迎再次使用 UCGI'
+        }
+      },
+      en: {
+        langName: 'English',
+        welcomeTitle: 'Welcome back, cashier',
+        welcomeSub: 'Beautiful, fast UCGI POS.',
+        searchPlaceholder: 'Search menu items, combos, desserts...',
+        serviceModes: { dinein: 'Dine-in', takeaway: 'Takeaway', delivery: 'Delivery' },
+        switchService: 'Switch service mode',
+        newOrder: 'New order',
+        currentOrder: 'Current Order',
+        clear: 'Clear',
+        operator: 'Operator',
+        subtotal: 'Subtotal',
+        discount: 'Discount',
+        tax: 'Tax',
+        service: 'Service',
+        total: 'Total',
+        hold: 'Hold',
+        checkout: 'Checkout',
+        promoPlaceholder: 'Promo code',
+        apply: 'Apply',
+        emptyCart: 'No items yet. Add something delicious so the cart stops looking abandoned.',
+        add: 'Add',
+        inCart: 'In cart',
+        orderReview: 'Order review',
+        checkoutTitle: 'Checkout',
+        close: 'Close',
+        continuePayment: 'Continue to payment',
+        paymentMethod: 'Select payment method',
+        paymentHint: 'This is approval, kitchen routing, and receipt printing.',
+        back: 'Back',
+        completePayment: 'Complete payment',
+        successTitle: 'Payment successful',
+        successSubtitle: 'Order sent to kitchen. Receipt generated. Your customer is thrilled.',
+        printReceipt: 'Print receipt',
+        finishOrder: 'Finish order',
+        reviewStep: '1. Review order',
+        paymentStep: '2. Payment',
+        completionStep: '3. Completion',
+        customerName: 'Customer name',
+        customerPhone: 'Phone number',
+        tableRef: 'Table / pickup reference',
+        orderNotes: 'Order notes',
+        cardTxn: 'Card / transaction number',
+        amountTendered: 'Amount tendered',
+        promoApplied: 'Promo code applied',
+        invalidPromo: 'Promo not found. A bold attempt, though.',
+        holdSaved: 'Order has been placed on hold',
+        printDone: 'Receipt print simulated',
+        paymentMethods: {
+          card: 'Card',
+          cash: 'Cash',
+          mobile: 'Mobile Pay',
+          qr: 'QR Pay'
+        },
+        categories: {
+          all: 'All',
+          signature: 'Signature',
+          sides: 'Sides',
+          drinks: 'Drinks',
+          desserts: 'Desserts',
+          combo: 'Combos'
+        },
+        tags: {
+          bestseller: 'Bestseller',
+          new: 'New',
+          chef: 'Chef Pick',
+          combo: 'Combo'
+        },
+        receipt: {
+          title: 'COMPAL UCGI RECEIPT',
+          orderNo: 'Order No.',
+          mode: 'Mode',
+          customer: 'Customer',
+          phone: 'Phone',
+          note: 'Note',
+          total: 'Total',
+          payment: 'Payment',
+          thankyou: 'Thank you for choosing UCGI'
+        }
+      },
+      ja: {
+        langName: '日本語',
+        welcomeTitle: 'お帰りなさい、レジ担当さん',
+        welcomeSub: '美しくて速い。しかも本番っぽく見える UCGI POS です。',
+        searchPlaceholder: 'メニュー、セット、デザートを検索…',
+        serviceModes: { dinein: '店内', takeaway: '持ち帰り', delivery: '配達' },
+        switchService: '提供方法を切替',
+        newOrder: '新規注文',
+        currentOrder: '現在の注文',
+        clear: 'クリア',
+        operator: '担当者',
+        subtotal: '小計',
+        discount: '割引',
+        tax: '税金',
+        service: 'サービス料',
+        total: '合計',
+        hold: '保留',
+        checkout: '会計へ',
+        promoPlaceholder: 'クーポンコード',
+        apply: '適用',
+        emptyCart: 'まだ商品がありません。何か入れましょう。カートがちょっと寂しいです。',
+        add: '追加',
+        inCart: 'カート内',
+        orderReview: '注文確認',
+        checkoutTitle: '会計フロー',
+        close: '閉じる',
+        continuePayment: '支払いへ進む',
+        paymentMethod: '支払い方法を選択',
+        paymentHint: 'このデモでは承認、厨房送信、レシート印刷を再現します。',
+        back: '戻る',
+        completePayment: '支払い完了',
+        successTitle: '支払い成功',
+        successSubtitle: '注文はキッチンへ送信され、レシートも生成されました。客も満足です。',
+        printReceipt: 'レシート印刷',
+        finishOrder: '注文完了',
+        reviewStep: '1. 注文確認',
+        paymentStep: '2. 支払い',
+        completionStep: '3. 完了',
+        customerName: '顧客名',
+        customerPhone: '電話番号',
+        tableRef: 'テーブル / 受取番号',
+        orderNotes: '注文メモ',
+        cardTxn: 'カード / 取引番号',
+        amountTendered: '受領金額',
+        promoApplied: 'クーポンを適用しました',
+        invalidPromo: 'クーポンが見つかりません。勢いは買います。',
+        holdSaved: '注文を保留しました',
+        printDone: 'レシート印刷をシミュレートしました',
+        paymentMethods: {
+          card: 'カード',
+          cash: '現金',
+          mobile: 'モバイル決済',
+          qr: 'QR 決済'
+        },
+        categories: {
+          all: 'すべて',
+          signature: 'メイン',
+          sides: 'サイド',
+          drinks: 'ドリンク',
+          desserts: 'デザート',
+          combo: 'セット'
+        },
+        tags: {
+          bestseller: '人気',
+          new: '新作',
+          chef: 'おすすめ',
+          combo: 'セット'
+        },
+        receipt: {
+          title: 'COMPAL UCGI レシート',
+          orderNo: '注文番号',
+          mode: '提供方法',
+          customer: '顧客',
+          phone: '電話',
+          note: 'メモ',
+          total: '合計',
+          payment: '支払い',
+          thankyou: 'ご利用ありがとうございました'
+        }
+      }
+    };
+
+    const menuItems = [
+      {
+        id: 'sg1', category: 'signature', tag: 'bestseller',
+        price: 320,
+        image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80',
+        names: { 'zh-Hant': '火烤松露牛肉堡', en: 'Truffle Flame Beef Burger', ja: 'トリュフビーフバーガー' },
+        desc: {
+          'zh-Hant': '厚實牛肉排、松露醬與焦糖洋蔥，適合當主角的那種餐。',
+          en: 'Thick beef patty, truffle sauce, and caramelized onion. Main character energy.',
+          ja: '厚切りビーフにトリュフソースと飴色玉ねぎ。主役級の一品。'
+        }
+      },
+      {
+        id: 'sg2', category: 'signature', tag: 'chef',
+        price: 360,
+        image: 'https://images.unsplash.com/photo-1762631934366-efa1a9f56da3?auto=format&fit=crop&w=1200&q=80',
+        names: { 'zh-Hant': '嫩煎雞腿早午餐盤', en: 'Seared Chicken Brunch Plate', ja: 'チキンブランチプレート' },
+        desc: {
+          'zh-Hant': '香煎雞腿排搭配蛋、沙拉與烤麵包。看起來就很會賣。',
+          en: 'Seared chicken with egg, salad, and toast. Ridiculously photogenic.',
+          ja: 'チキン、卵、サラダ、トーストの満足プレート。写真映えも強い。'
+        }
+      },
+      {
+        id: 'sg3', category: 'signature', tag: 'new',
+        price: 420,
+        image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80',
+        names: { 'zh-Hant': '炙燒鮭魚能量碗', en: 'Seared Salmon Power Bowl', ja: '炙りサーモンパワーボウル' },
+        desc: {
+          'zh-Hant': '鮭魚、酪梨、時蔬與穀物飯，一碗解決健康焦慮。',
+          en: 'Salmon, avocado, veggies, and grains. Healthy without feeling punished.',
+          ja: 'サーモン、アボカド、野菜、雑穀ごはん。ヘルシーなのに満足感あり。'
+        }
+      },
+      {
+        id: 'sd1', category: 'sides', tag: 'bestseller',
+        price: 120,
+        image: 'https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=1200&q=80',
+        names: { 'zh-Hant': '松露薯條', en: 'Truffle Fries', ja: 'トリュフフライドポテト' },
+        desc: {
+          'zh-Hant': '酥脆薯條撒上起司粉與香草，點了才像真的有在享受。',
+          en: 'Crispy fries with herb seasoning and cheese dust. Zero regrets.',
+          ja: 'ハーブとチーズで仕上げたサクサクポテト。間違いない。'
+        }
+      },
+      {
+        id: 'sd2', category: 'sides', tag: 'chef',
+        price: 150,
+        image: 'https://images.unsplash.com/photo-1608039755401-742074f0548d?auto=format&fit=crop&w=1200&q=80',
+        names: { 'zh-Hant': '酥炸雞塊拼盤', en: 'Crispy Chicken Bites', ja: 'クリスピーチキンバイツ' },
+        desc: {
+          'zh-Hant': '外酥內嫩，聚餐時最容易莫名其妙秒殺的一盤。',
+          en: 'Crispy outside, juicy inside. Accidentally disappears in group orders.',
+          ja: '外はカリッと中はジューシー。気づくと消えている系。'
+        }
+      },
+      {
+        id: 'dr1', category: 'drinks', tag: 'new',
+        price: 90,
+        image: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=1200&q=80',
+        names: { 'zh-Hant': '柑橘氣泡冰茶', en: 'Citrus Sparkling Tea', ja: 'シトラススパークリングティー' },
+        desc: {
+          'zh-Hant': '微氣泡加柑橘香，清爽到很適合裝懂生活。',
+          en: 'Light sparkle with citrus aroma. Refreshing and unreasonably elegant.',
+          ja: '軽い炭酸と柑橘の香り。すっきり上品。'
+        }
+      },
+      {
+        id: 'dr2', category: 'drinks', tag: 'bestseller',
+        price: 110,
+        image: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=1200&q=80',
+        names: { 'zh-Hant': '冰釀拿鐵', en: 'Cold Brew Latte', ja: 'コールドブリューラテ' },
+        desc: {
+          'zh-Hant': '滑順、濃郁、提神，專治下午三點靈魂出走。',
+          en: 'Smooth, rich, and effective against 3 PM existential collapse.',
+          ja: 'なめらかで濃厚。午後の眠気にかなり有効。'
+        }
+      },
+      {
+        id: 'ds1', category: 'desserts', tag: 'chef',
+        price: 160,
+        image: 'https://images.unsplash.com/photo-1600326145552-327f74b9c189?auto=format&fit=crop&w=1200&q=80',
+        names: { 'zh-Hant': '莓果優格鬆餅', en: 'Berry Yogurt Pancake', ja: 'ベリーヨーグルトパンケーキ' },
+        desc: {
+          'zh-Hant': '鬆軟甜點搭配莓果和優格醬，拍照時勝率很高。',
+          en: 'Soft pancakes with berries and yogurt cream. Camera-ready from birth.',
+          ja: 'ベリーとヨーグルトクリームを添えたふわふわパンケーキ。'
+        }
+      },
+      {
+        id: 'ds2', category: 'desserts', tag: 'new',
+        price: 180,
+        image: 'https://images.unsplash.com/photo-1600326145308-d7d5a04f4ce6?auto=format&fit=crop&w=1200&q=80',
+        names: { 'zh-Hant': '熔岩巧克力蛋糕', en: 'Molten Chocolate Cake', ja: 'フォンダンショコラ' },
+        desc: {
+          'zh-Hant': '切開會流心的那種，甜點界的小型戲劇效果。',
+          en: 'That gooey center moment. Dessert with theatrical timing.',
+          ja: '中からとろけるチョコ。演出力の高いデザート。'
+        }
+      },
+      {
+        id: 'cb1', category: 'combo', tag: 'combo',
+        price: 499,
+        image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80',
+        names: { 'zh-Hant': '雙人招牌套餐', en: 'Signature Duo Combo', ja: 'シグネチャーペアセット' },
+        desc: {
+          'zh-Hant': '主餐兩份、點心一份、飲料兩杯。組合起來比較會讓人下單。',
+          en: 'Two mains, one side, two drinks. Conversion rate says hello.',
+          ja: 'メイン2品、サイド1品、ドリンク2杯。売れ筋の組み合わせ。'
+        }
+      },
+      {
+        id: 'cb2', category: 'combo', tag: 'combo',
+        price: 299,
+        image: 'https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=1200&q=80',
+        names: { 'zh-Hant': '咖啡甜點下午茶組', en: 'Coffee & Dessert Set', ja: 'コーヒー＆デザートセット' },
+        desc: {
+          'zh-Hant': '拿鐵搭甜點的安全牌，永遠有人會買單。',
+          en: 'Latte plus dessert. The classic pair nobody argues with.',
+          ja: 'ラテとデザートの王道セット。安定の人気。'
+        }
+      }
+    ];
+
+    const promoRules = {
+      COMPAL10: 0.10,
+      UCGI20: 0.20,
+      DEMO50: 50
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const langPack = () => i18n[appState.settings.lang];
+
+    function saveSettings() {
+      localStorage.setItem('ucgi_lang', appState.settings.lang);
+      localStorage.setItem('ucgi_currency', appState.settings.currency);
+      localStorage.setItem('ucgi_theme', appState.settings.theme);
+    }
+
+    function formatMoney(valueTwd) {
+      const currency = appState.settings.currency;
+      const converted = valueTwd * exchangeRates[currency];
+      return new Intl.NumberFormat(appState.settings.lang === 'zh-Hant' ? 'zh-TW' : appState.settings.lang, {
+        style: 'currency',
+        currency,
+        maximumFractionDigits: currency === 'JPY' ? 0 : 2
+      }).format(converted);
+    }
+
+    function itemName(item) { return item.names[appState.settings.lang] || item.names.en; }
+    function itemDesc(item) { return item.desc[appState.settings.lang] || item.desc.en; }
+    function tCategory(key) { return langPack().categories[key] || key; }
+    function tTag(key) { return langPack().tags[key] || key; }
+
+    function getCartCount(itemId) {
+      const found = appState.cart.find(i => i.id === itemId);
+      return found ? found.qty : 0;
+    }
+
+    function addToCart(itemId) {
+      const item = menuItems.find(m => m.id === itemId);
+      if (!item) return;
+      const found = appState.cart.find(i => i.id === itemId);
+      if (found) found.qty += 1;
+      else appState.cart.push({ ...item, qty: 1 });
+      renderAll();
+    }
+
+    function updateQty(itemId, delta) {
+      const found = appState.cart.find(i => i.id === itemId);
+      if (!found) return;
+      found.qty += delta;
+      if (found.qty <= 0) {
+        appState.cart = appState.cart.filter(i => i.id !== itemId);
+      }
+      renderAll();
+    }
+
+    function clearCart() {
+      appState.cart = [];
+      appState.promo = null;
+      $('promoInput').value = '';
+      renderAll();
+    }
+
+    function cartSummary() {
+      const subtotal = appState.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      let discount = 0;
+      if (appState.promo && promoRules[appState.promo]) {
+        const rule = promoRules[appState.promo];
+        discount = rule < 1 ? subtotal * rule : rule;
+      }
+      const afterDiscount = Math.max(0, subtotal - discount);
+      const tax = Math.round(afterDiscount * 0.05);
+      const service = appState.serviceMode === 'dinein' ? Math.round(afterDiscount * 0.10) : 0;
+      const total = afterDiscount + tax + service;
+      return { subtotal, discount, tax, service, total };
+    }
+
+    function renderLanguageOptions() {
+      const select = $('languageSelect');
+      select.innerHTML = '';
+      Object.keys(i18n).forEach(code => {
+        const option = document.createElement('option');
+        option.value = code;
+        option.textContent = i18n[code].langName;
+        option.selected = code === appState.settings.lang;
+        select.appendChild(option);
+      });
+    }
+
+    function renderCategories() {
+      const categories = ['all', 'signature', 'sides', 'drinks', 'desserts', 'combo'];
+      $('categoryList').innerHTML = categories.map(cat => `
+        <button class="chip ${appState.category === cat ? 'active' : ''}" data-cat="${cat}">${tCategory(cat)}</button>
+      `).join('');
+      document.querySelectorAll('[data-cat]').forEach(btn => {
+        btn.onclick = () => {
+          appState.category = btn.dataset.cat;
+          renderMenu();
+          renderCategories();
+        };
+      });
+    }
+
+    function renderMenu() {
+      const q = $('searchInput').value.trim().toLowerCase();
+      const items = menuItems.filter(item => {
+        const categoryOK = appState.category === 'all' || item.category === appState.category;
+        const text = `${itemName(item)} ${itemDesc(item)}`.toLowerCase();
+        const queryOK = !q || text.includes(q);
+        return categoryOK && queryOK;
+      });
+
+      $('menuGrid').innerHTML = items.map(item => {
+        const count = getCartCount(item.id);
+        return `
+          <article class="item-card">
+            <div class="item-image">
+              <img src="${item.image}" alt="${itemName(item)}" loading="lazy" />
+              <span class="tag">${tTag(item.tag)}</span>
+            </div>
+            <div class="item-content">
+              <div class="item-header">
+                <div>
+                  <h3 class="item-title">${itemName(item)}</h3>
+                  <p class="item-desc">${itemDesc(item)}</p>
+                </div>
+                <div class="price">${formatMoney(item.price)}</div>
+              </div>
+              <div class="item-footer">
+                <div class="qty-mini">${langPack().inCart}: <strong>${count}</strong></div>
+                <button class="btn btn-primary" onclick="addToCart('${item.id}')">${langPack().add}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderCart() {
+      const box = $('cartItems');
+      if (appState.cart.length === 0) {
+        box.innerHTML = `<div class="empty-state">${langPack().emptyCart}</div>`;
+      } else {
+        box.innerHTML = appState.cart.map(item => `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${itemName(item)}" />
+            <div>
+              <h4>${itemName(item)}</h4>
+              <p>${formatMoney(item.price)}</p>
+              <div class="cart-controls">
+                <div class="stepper">
+                  <button onclick="updateQty('${item.id}', -1)">−</button>
+                  <span>${item.qty}</span>
+                  <button onclick="updateQty('${item.id}', 1)">+</button>
+                </div>
+              </div>
+            </div>
+            <div class="cart-price">${formatMoney(item.price * item.qty)}</div>
+          </div>
+        `).join('');
+      }
+
+      const summary = cartSummary();
+      $('subtotalValue').textContent = formatMoney(summary.subtotal);
+      $('discountValue').textContent = summary.discount ? '-' + formatMoney(summary.discount) : formatMoney(0);
+      $('taxValue').textContent = formatMoney(summary.tax);
+      $('serviceValue').textContent = formatMoney(summary.service);
+      $('totalValue').textContent = formatMoney(summary.total);
+    }
+
+    function renderTexts() {
+      const t = langPack();
+      $('welcomeTitle').textContent = t.welcomeTitle;
+      $('welcomeSub').textContent = t.welcomeSub;
+      $('searchInput').placeholder = t.searchPlaceholder;
+      $('serviceModePill').textContent = t.serviceModes[appState.serviceMode];
+      $('toggleServiceBtn').textContent = t.switchService;
+      $('newOrderBtn').textContent = t.newOrder;
+      $('cartTitle').textContent = t.currentOrder;
+      $('clearCartBtn').textContent = t.clear;
+      $('operatorMeta').textContent = `${t.operator}: COMPAL UCGI`;
+      $('promoInput').placeholder = t.promoPlaceholder;
+      $('applyPromoBtn').textContent = t.apply;
+      $('subtotalLabel').textContent = t.subtotal;
+      $('discountLabel').textContent = t.discount;
+      $('taxLabel').textContent = t.tax;
+      $('serviceLabel').textContent = t.service;
+      $('totalLabel').textContent = t.total;
+      $('holdOrderBtn').textContent = t.hold;
+      $('checkoutBtn').textContent = t.checkout;
+      $('checkoutTitle').textContent = t.checkoutTitle;
+      $('closeModalBtn').textContent = t.close;
+      $('reviewOrderLabel').textContent = t.orderReview;
+      $('toPaymentBtn').textContent = t.continuePayment;
+      $('paymentMethodLabel').textContent = t.paymentMethod;
+      $('paymentHint').textContent = t.paymentHint;
+      $('backToReviewBtn').textContent = t.back;
+      $('completePaymentBtn').textContent = t.completePayment;
+      $('successTitle').textContent = t.successTitle;
+      $('successSubtitle').textContent = t.successSubtitle;
+      $('printReceiptBtn').textContent = t.printReceipt;
+      $('finishOrderBtn').textContent = t.finishOrder;
+      $('step1').textContent = t.reviewStep;
+      $('step2').textContent = t.paymentStep;
+      $('step3').textContent = t.completionStep;
+      $('tableOrRefInput').placeholder = t.tableRef;
+      $('customerNameInput').placeholder = t.customerName;
+      $('customerPhoneInput').placeholder = t.customerPhone;
+      $('orderNoteInput').placeholder = t.orderNotes;
+      $('cardNumberInput').placeholder = t.cardTxn;
+      $('amountTenderedInput').placeholder = t.amountTendered;
+      $('serviceModeSelect').innerHTML = `
+        <option value="dinein">${t.serviceModes.dinein}</option>
+        <option value="takeaway">${t.serviceModes.takeaway}</option>
+        <option value="delivery">${t.serviceModes.delivery}</option>
+      `;
+      $('serviceModeSelect').value = appState.serviceMode;
+    }
+
+    function renderPaymentMethods() {
+      const methods = ['card', 'cash', 'mobile', 'qr'];
+      $('paymentMethods').innerHTML = methods.map(key => `
+        <button class="pay-card ${appState.paymentMethod === key ? 'active' : ''}" data-pay="${key}">
+          <strong>${langPack().paymentMethods[key]}</strong>
+          <span class="tiny" style="color:inherit;opacity:0.9;">${key.toUpperCase()}</span>
+        </button>
+      `).join('');
+      document.querySelectorAll('[data-pay]').forEach(btn => {
+        btn.onclick = () => {
+          appState.paymentMethod = btn.dataset.pay;
+          renderPaymentMethods();
+          renderReceiptPreview();
+        };
+      });
+    }
+
+    function renderReviewItems() {
+      const summary = cartSummary();
+      $('reviewItems').innerHTML = appState.cart.map(item => `
+        <div class="receipt-line">
+          <span>${itemName(item)} × ${item.qty}</span>
+          <span>${formatMoney(item.price * item.qty)}</span>
+        </div>
+      `).join('') + `
+        <div class="receipt-line"><strong>${langPack().total}</strong><strong>${formatMoney(summary.total)}</strong></div>
+      `;
+    }
+
+    function renderReceiptPreview() {
+      const t = langPack().receipt;
+      const summary = cartSummary();
+      const customerName = $('customerNameInput').value || '-';
+      const customerPhone = $('customerPhoneInput').value || '-';
+      const tableRef = $('tableOrRefInput').value || '-';
+      const note = $('orderNoteInput').value || '-';
+
+      $('receiptPreview').innerHTML = `
+        <h4>${t.title}</h4>
+        <div class="receipt-line"><span>${t.orderNo}</span><span>#UCGI-${appState.orderSeed}</span></div>
+        <div class="receipt-line"><span>${t.mode}</span><span>${langPack().serviceModes[appState.serviceMode]}</span></div>
+        <div class="receipt-line"><span>${t.customer}</span><span>${customerName}</span></div>
+        <div class="receipt-line"><span>${t.phone}</span><span>${customerPhone}</span></div>
+        <div class="receipt-line"><span>${t.note}</span><span>${tableRef} / ${note}</span></div>
+        ${appState.cart.map(item => `<div class="receipt-line"><span>${itemName(item)} x${item.qty}</span><span>${formatMoney(item.price * item.qty)}</span></div>`).join('')}
+        <div class="receipt-line"><span>${langPack().subtotal}</span><span>${formatMoney(summary.subtotal)}</span></div>
+        <div class="receipt-line"><span>${langPack().discount}</span><span>${summary.discount ? '-' + formatMoney(summary.discount) : formatMoney(0)}</span></div>
+        <div class="receipt-line"><span>${langPack().tax}</span><span>${formatMoney(summary.tax)}</span></div>
+        <div class="receipt-line"><span>${langPack().service}</span><span>${formatMoney(summary.service)}</span></div>
+        <div class="receipt-line"><strong>${t.total}</strong><strong>${formatMoney(summary.total)}</strong></div>
+        <div class="receipt-line"><span>${t.payment}</span><span>${langPack().paymentMethods[appState.paymentMethod]}</span></div>
+        <div style="text-align:center; margin-top:14px; font-size:12px; color:#6b7280;">${t.thankyou}</div>
+      `;
+    }
+
+    function updateClock() {
+      $('timeMeta').textContent = new Date().toLocaleTimeString(appState.settings.lang === 'zh-Hant' ? 'zh-TW' : appState.settings.lang, { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function showStep(step) {
+      appState.checkoutStep = step;
+      $('reviewPanel').classList.toggle('hidden', step !== 1);
+      $('paymentPanel').classList.toggle('hidden', step !== 2);
+      $('successPanel').classList.toggle('show', step === 3);
+      $('step1').classList.toggle('active', step === 1);
+      $('step2').classList.toggle('active', step === 2);
+      $('step3').classList.toggle('active', step === 3);
+    }
+
+    function openCheckout() {
+      if (appState.cart.length === 0) {
+        alert(langPack().emptyCart);
+        return;
+      }
+      $('checkoutModal').classList.add('show');
+      showStep(1);
+      renderReviewItems();
+      renderPaymentMethods();
+      renderReceiptPreview();
+    }
+
+    function closeCheckout() {
+      $('checkoutModal').classList.remove('show');
+      showStep(1);
+    }
+
+    function completePayment() {
+      if (appState.cart.length === 0) return;
+      const summary = cartSummary();
+      appState.lastOrderSummary = {
+        orderNo: `#UCGI-${appState.orderSeed}`,
+        total: summary.total,
+        time: new Date().toLocaleString(),
+        items: appState.cart.map(i => ({ name: itemName(i), qty: i.qty }))
+      };
+      showStep(3);
+      renderReceiptPreview();
+    }
+
+    function finishOrder() {
+      appState.orderSeed += 1;
+      localStorage.setItem('ucgi_order_seed', String(appState.orderSeed));
+      clearCart();
+      $('customerNameInput').value = '';
+      $('customerPhoneInput').value = '';
+      $('tableOrRefInput').value = '';
+      $('orderNoteInput').value = '';
+      $('cardNumberInput').value = '';
+      $('amountTenderedInput').value = '';
+      closeCheckout();
+      $('cartSubtitle').textContent = `Order #UCGI-${appState.orderSeed}`;
+    }
+
+    function applyPromo() {
+      const code = $('promoInput').value.trim().toUpperCase();
+      if (promoRules[code]) {
+        appState.promo = code;
+        alert(`${langPack().promoApplied}: ${code}`);
+        renderAll();
+      } else {
+        appState.promo = null;
+        alert(langPack().invalidPromo);
+        renderAll();
+      }
+    }
+
+    function toggleServiceMode() {
+      const modes = ['dinein', 'takeaway', 'delivery'];
+      const idx = modes.indexOf(appState.serviceMode);
+      appState.serviceMode = modes[(idx + 1) % modes.length];
+      renderAll();
+    }
+
+    function applyTheme() {
+      document.body.className = `theme-${appState.settings.theme}`;
+    }
+
+    function renderAll() {
+      applyTheme();
+      renderTexts();
+      renderCategories();
+      renderMenu();
+      renderCart();
+      renderPaymentMethods();
+      renderReviewItems();
+      renderReceiptPreview();
+      $('cartSubtitle').textContent = `Order #UCGI-${appState.orderSeed}`;
+    }
+
+    function bindEvents() {
+      $('searchInput').addEventListener('input', renderMenu);
+      $('languageSelect').addEventListener('change', (e) => {
+        appState.settings.lang = e.target.value;
+        saveSettings();
+        renderAll();
+      });
+      $('currencySelect').addEventListener('change', (e) => {
+        appState.settings.currency = e.target.value;
+        saveSettings();
+        renderAll();
+      });
+      $('themeSelect').addEventListener('change', (e) => {
+        appState.settings.theme = e.target.value;
+        saveSettings();
+        renderAll();
+      });
+      $('toggleServiceBtn').onclick = toggleServiceMode;
+      $('newOrderBtn').onclick = finishOrder;
+      $('clearCartBtn').onclick = clearCart;
+      $('applyPromoBtn').onclick = applyPromo;
+      $('holdOrderBtn').onclick = () => alert(langPack().holdSaved);
+      $('checkoutBtn').onclick = openCheckout;
+      $('closeModalBtn').onclick = closeCheckout;
+      $('checkoutModal').addEventListener('click', (e) => {
+        if (e.target.id === 'checkoutModal') closeCheckout();
+      });
+      $('serviceModeSelect').addEventListener('change', (e) => {
+        appState.serviceMode = e.target.value;
+        renderAll();
+      });
+      ['customerNameInput', 'customerPhoneInput', 'tableOrRefInput', 'orderNoteInput', 'amountTenderedInput', 'cardNumberInput'].forEach(id => {
+        $(id).addEventListener('input', renderReceiptPreview);
+      });
+      $('toPaymentBtn').onclick = () => showStep(2);
+      $('backToReviewBtn').onclick = () => showStep(1);
+      $('completePaymentBtn').onclick = completePayment;
+      $('finishOrderBtn').onclick = finishOrder;
+      $('printReceiptBtn').onclick = () => {
+        alert(langPack().printDone);
+        window.print();
+      };
+    }
+
+    function init() {
+      renderLanguageOptions();
+      $('languageSelect').value = appState.settings.lang;
+      $('currencySelect').value = appState.settings.currency;
+      $('themeSelect').value = appState.settings.theme;
+      applyTheme();
+      bindEvents();
+      renderAll();
+      updateClock();
+      setInterval(updateClock, 1000 * 30);
+    }
+
+    window.addToCart = addToCart;
+    window.updateQty = updateQty;
+    init();
+  </script>
+</body>
+</html>

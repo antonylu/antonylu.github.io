@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS System Showcase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Background Gradient Animation */
+        body {
+            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #172554, #020617);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Glassmorphism Card Hover Effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-gray-100 flex flex-col items-center justify-center p-6 sm:p-12 font-sans overflow-x-hidden">
+
+    <header class="text-center mb-16 animate-fade-in-up">
+        <div class="inline-flex items-center justify-center p-4 bg-blue-500/20 rounded-full mb-6 border border-blue-500/30">
+            <i class="fa-solid fa-cash-register text-3xl text-blue-400"></i>
+        </div>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-300">
+            Next-Gen POS Interfaces
+        </h1>
+        <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto font-light leading-relaxed">
+            Explore our crafted collection of Point of Sale prototypes. Designed for speed, aesthetic appeal, and seamless user experiences across different business scenarios.
+        </p>
+    </header>
+
+    <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-7xl relative z-10">
+        
+        <a href="pos/pos1.html" class="glass-card rounded-2xl overflow-hidden transition-all duration-300 group animate-fade-in-up" style="animation-delay: 0.2s;">
+            <div class="h-48 overflow-hidden relative border-b border-white/10">
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" alt="Classic Retail POS" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-70 group-hover:opacity-100">
+                <div class="absolute top-4 right-4 bg-black/50 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-white/80 border border-white/10">
+                    v1.0
+                </div>
+            </div>
+            <div class="p-8">
+                <div class="flex items-center gap-3 mb-4 text-blue-400">
+                    <i class="fa-solid fa-store"></i>
+                    <h2 class="text-2xl font-semibold text-white">Classic Retail</h2>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed mb-8">
+                    A traditional, robust layout tailored for standard retail environments. Features a straightforward product grid and immediate cart visibility for quick transactions.
+                </p>
+                <div class="flex items-center text-blue-400 font-medium group-hover:text-blue-300 transition-colors">
+                    <span>Launch Demo</span>
+                    <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                </div>
+            </div>
+        </a>
+
+        <a href="pos/pos2.html" class="glass-card rounded-2xl overflow-hidden transition-all duration-300 group animate-fade-in-up" style="animation-delay: 0.4s;">
+            <div class="h-48 overflow-hidden relative border-b border-white/10">
+                <img src="https://images.unsplash.com/photo-1591160690555-5debfba289f0?auto=format&fit=crop&w=800&q=80" alt="Self-Service Kiosk" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-70 group-hover:opacity-100">
+                <div class="absolute top-4 right-4 bg-black/50 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-white/80 border border-white/10">
+                    v2.0
+                </div>
+            </div>
+            <div class="p-8">
+                <div class="flex items-center gap-3 mb-4 text-indigo-400">
+                    <i class="fa-solid fa-tablet-screen-button"></i>
+                    <h2 class="text-2xl font-semibold text-white">Self-Service Kiosk</h2>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed mb-8">
+                    A streamlined, touch-friendly interface optimized for self-service. Designed with large tap targets and a step-by-step visual checkout flow to minimize user errors.
+                </p>
+                <div class="flex items-center text-indigo-400 font-medium group-hover:text-indigo-300 transition-colors">
+                    <span>Launch Demo</span>
+                    <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                </div>
+            </div>
+        </a>
+
+        <a href="pos/pos3.html" class="glass-card rounded-2xl overflow-hidden transition-all duration-300 group animate-fade-in-up" style="animation-delay: 0.6s;">
+            <div class="h-48 overflow-hidden relative border-b border-white/10">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Enterprise Dashboard" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-70 group-hover:opacity-100">
+                <div class="absolute top-4 right-4 bg-black/50 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-white/80 border border-white/10">
+                    v3.0
+                </div>
+            </div>
+            <div class="p-8">
+                <div class="flex items-center gap-3 mb-4 text-purple-400">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <h2 class="text-2xl font-semibold text-white">Enterprise Admin</h2>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed mb-8">
+                    An advanced system featuring comprehensive layout controls. Includes multi-language support, dark/light theme toggles, and simulated backend synchronization.
+                </p>
+                <div class="flex items-center text-purple-400 font-medium group-hover:text-purple-300 transition-colors">
+                    <span>Launch Demo</span>
+                    <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                </div>
+            </div>
+        </a>
+
+    </main>
+
+    <footer class="mt-20 text-center text-gray-500 text-sm animate-fade-in-up" style="animation-delay: 0.8s;">
+        <p>&copy; 2026 UCGI POS Solutions. All interfaces are interactive prototypes.</p>
+    </footer>
+
+</body>
+</html>
