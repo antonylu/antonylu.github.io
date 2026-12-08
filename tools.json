@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "random-wheel",
+    "title": "隨機抽籤輪盤",
+    "description": "支援權重設定、不重複抽取、音效、多組清單儲存與全螢幕模式的隨機抽籤轉盤工具。",
+    "path": "tools/random-wheel/",
+    "tags": ["random", "wheel", "picker", "utility", "game"]
+  },
+  {
+    "slug": "excel2markdown",
+    "title": "Excel to Markdown",
+    "description": "將 Excel 表格一鍵轉換為整齊的 Markdown 表格語法。",
+    "path": "excel2markdown/",
+    "tags": ["converter", "markdown", "excel", "utility"]
+  },
+  {
+    "slug": "pos-demo",
+    "title": "POS Prototypes",
+    "description": "涵蓋零售收銀、自助點餐機與後台儀表板的 Point of Sale 互動介面原型。",
+    "path": "demo/index.html",
+    "tags": ["demo", "ui", "pos"]
+  },
+  {
+    "slug": "mermaidjs",
+    "title": "Mermaidjs Docs",
+    "description": "用類 Markdown 語法透過 JavaScript 即時繪製流程圖與時序圖的文件庫。",
+    "path": "mermaidjs/",
+    "tags": ["docs", "diagrams", "mermaid"]
+  },
+  {
+    "slug": "markdown-guide",
+    "title": "Markdown Guide",
+    "description": "輕量級標記語言參考指南，用純文字快速排出結構化文件。",
+    "path": "MARKDOWN.html",
+    "tags": ["docs", "markdown"]
+  }
+]

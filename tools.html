@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Tools | Antony Lu</title>
+  <meta name="description" content="A curated collection of lightweight, browser-based utilities and interactive demos.">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-hover: #ffffff;
+      --border: rgba(148, 163, 184, 0.28);
+      --border-hover: rgba(14, 165, 233, 0.55);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-indigo: #4f46e5;
+      --accent-soft: rgba(14, 165, 233, 0.12);
+      --accent-text: #0369a1;
+      --radius: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 75% 45% at 50% -10%, rgba(14, 165, 233, 0.18), transparent),
+        radial-gradient(ellipse 50% 35% at 95% 10%, rgba(99, 102, 241, 0.12), transparent),
+        linear-gradient(to right, rgba(14, 165, 233, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 165, 233, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+      color: var(--text);
+      font-family: "Noto Sans TC", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(14, 165, 233, 0.18);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 60px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.125rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links a {
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1 1 220px;
+      max-width: 300px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 36px 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 10px;
+      font-size: 0.72rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #64748b;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      pointer-events: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 28px;
+      border-bottom: 1px solid rgba(14, 165, 233, 0.14);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--accent-text);
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid rgba(14, 165, 233, 0.25);
+      padding: 3px 10px;
+      border-radius: 9999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #06b6d4;
+      box-shadow: 0 0 8px #06b6d4;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #0f172a 20%, #0284c7 65%, #4f46e5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 640px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Filter Bar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 28px 0 20px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tag-btn:hover {
+      color: var(--accent);
+      border-color: rgba(14, 165, 233, 0.4);
+      background: #ffffff;
+    }
+
+    .tag-btn.active {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+    }
+
+    .result-count {
+      font-size: 0.82rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text-muted);
+    }
+
+    /* Grid */
+    main {
+      flex: 1;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #06b6d4, #6366f1);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      box-shadow: 0 14px 32px -8px rgba(14, 165, 233, 0.2);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-arrow {
+      color: #94a3b8;
+      font-size: 0.95rem;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .card:hover .card-arrow {
+      transform: translateX(3px);
+      color: var(--accent);
+    }
+
+    .card-desc {
+      margin: 0 0 16px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .card-tag {
+      font-size: 0.72rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #334155;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 16px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      border-top: 1px solid rgba(14, 165, 233, 0.14);
+      padding: 20px 0;
+      font-size: 0.85rem;
+      color: #64748b;
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        gap: 12px;
+        font-size: 0.84rem;
+      }
+      .search-wrap {
+        max-width: 100%;
+        flex-basis: 100%;
+      }
+      .search-kbd {
+        display: none;
+      }
+      .hero {
+        padding: 28px 0 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="brand">Antony Lu</a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tools.html" class="active">Tools</a></li>
+          <li><a href="demo/index.html">POS</a></li>
+          <li><a href="MARKDOWN.html">Publications</a></li>
+        </ul>
+      </div>
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="search" placeholder="搜尋工具或標籤..." aria-label="搜尋工具">
+        <span class="search-kbd">/</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <span class="hero-dot"></span>
+        <span>UTILITY LAB // STATIC</span>
+      </div>
+      <h1>Web Tools</h1>
+      <p>輕量、零後端依賴的網頁小工具與互動展示集合。</p>
+    </div>
+  </section>
+
+  <main id="tools" class="container">
+    <div class="toolbar">
+      <div id="tagList" class="tag-list" role="tablist" aria-label="依標籤篩選"></div>
+      <span id="resultCount" class="result-count"></span>
+    </div>
+
+    <div id="toolsGrid" class="grid"></div>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Antony Lu
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const searchInput = document.getElementById('searchInput');
+      const tagList = document.getElementById('tagList');
+      const toolsGrid = document.getElementById('toolsGrid');
+      const resultCount = document.getElementById('resultCount');
+
+      let allTools = [];
+      let activeTag = 'all';
+      let query = '';
+
+      function renderTags() {
+        const tagSet = new Set();
+        allTools.forEach((tool) => {
+          (tool.tags || []).forEach((t) => tagSet.add(t));
+        });
+
+        const tags = ['all', ...Array.from(tagSet)];
+        tagList.innerHTML = '';
+
+        tags.forEach((tag) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tag-btn' + (activeTag === tag ? ' active' : '');
+          btn.textContent = tag === 'all' ? '全部' : `#${tag}`;
+          btn.addEventListener('click', () => {
+            activeTag = tag;
+            renderTags();
+            renderCards();
+          });
+          tagList.appendChild(btn);
+        });
+      }
+
+      function renderCards() {
+        const q = query.trim().toLowerCase();
+        const filtered = allTools.filter((tool) => {
+          const tags = tool.tags || [];
+          const matchesTag = activeTag === 'all' || tags.includes(activeTag);
+          if (!matchesTag) return false;
+          if (!q) return true;
+          const haystack = `${tool.title} ${tool.description} ${tool.slug} ${tags.join(' ')}`.toLowerCase();
+          return haystack.includes(q);
+        });
+
+        resultCount.textContent = `顯示 ${filtered.length} / ${allTools.length} 項`;
+        toolsGrid.innerHTML = '';
+
+        if (filtered.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = '找不到符合條件的工具，試試其他關鍵字或標籤。';
+          toolsGrid.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach((tool) => {
+          const card = document.createElement('a');
+          card.className = 'card';
+          card.href = tool.path;
+
+          const top = document.createElement('div');
+          const title = document.createElement('h2');
+          title.className = 'card-title';
+
+          const titleText = document.createElement('span');
+          titleText.textContent = tool.title;
+          const arrow = document.createElement('span');
+          arrow.className = 'card-arrow';
+          arrow.textContent = '→';
+
+          title.appendChild(titleText);
+          title.appendChild(arrow);
+
+          const desc = document.createElement('p');
+          desc.className = 'card-desc';
+          desc.textContent = tool.description;
+
+          top.appendChild(title);
+          top.appendChild(desc);
+
+          const tagsWrap = document.createElement('div');
+          tagsWrap.className = 'card-tags';
+          (tool.tags || []).forEach((tag) => {
+            const span = document.createElement('span');
+            span.className = 'card-tag';
+            span.textContent = tag;
+            tagsWrap.appendChild(span);
+          });
+
+          card.appendChild(top);
+          card.appendChild(tagsWrap);
+          toolsGrid.appendChild(card);
+        });
+      }
+
+      searchInput.addEventListener('input', (e) => {
+        query = e.target.value;
+        renderCards();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement !== searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      async function init() {
+        const params = new URLSearchParams(window.location.search);
+        const initialQ = params.get('q');
+        if (initialQ) {
+          query = initialQ;
+          searchInput.value = initialQ;
+        }
+
+        try {
+          const res = await fetch('tools.json', { cache: 'no-cache' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          allTools = await res.json();
+          renderTags();
+          renderCards();
+        } catch (err) {
+          toolsGrid.innerHTML = '';
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = '無法讀取 tools.json（若在本機請透過 HTTP Server 開啟）。';
+          toolsGrid.appendChild(empty);
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
